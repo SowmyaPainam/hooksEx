@@ -1,0 +1,42 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Orders
+# @name Orders_GET
+GET {{server}}/odata/v4/hookservice/Orders
+Authorization: Basic {{username}}:{{password}}
+
+
+### Orders
+# @name Orders_POST
+POST {{server}}/odata/v4/hookservice/Orders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": 14160170,
+  "item": "item-14160169",
+  "qty": 96
+}
+
+
+### Orders
+# @name Orders_PATCH
+PATCH {{server}}/odata/v4/hookservice/Orders/14160170
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": 14160170,
+  "item": "item-14160169",
+  "qty": -1
+}
+
+
+### Orders
+# @name Orders_DELETE
+DELETE {{server}}/odata/v4/hookservice/Orders/14160169
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
